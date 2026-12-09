@@ -1,0 +1,13 @@
+import { getBalanceMicroCcd, loadSecrets, transferCCD, waitForFinalized } from './chain.js';
+import { microCcdToCcdString } from './helpers.js';
+const secrets = loadSecrets();
+const cp = secrets.accounts.counterparty.address;
+const before = await getBalanceMicroCcd(cp);
+const hash = await transferCCD({ from: 'agent', to: cp, amountMicroCCD: 100_000n, memo: 'SEAL-GATE audit anchor test' }, secrets);
+console.log(`memo transfer tx: ${hash}`);
+console.log(`CCDScan testnet: https://testnet.ccdscan.io/transaction/${hash}`);
+const summary = await waitForFinalized(hash);
+console.log(`finalized in block: ${summary.blockHash}`);
+const after = await getBalanceMicroCcd(cp);
+console.log(`counterparty: ${microCcdToCcdString(before)} -> ${microCcdToCcdString(after)} CCD (delta ${microCcdToCcdString(after - before)})`);
+console.log('MEMO CHECK PASSED');

@@ -1,0 +1,10 @@
+{
+  "name": "sincor-seal-gate-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Live SEAL-Gate demo on Concordium testnet: real executor (chain module) + gate, ALLOW pay/anchor and three DENY runs.",
+  "scripts": {
+    "demo": "tsx run-demo.ts"
+  }
+}

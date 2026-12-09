@@ -1,0 +1,6 @@
+node_modules/
+secrets.local.json
+*.log
+demo/demo-output.json
+demo/audit.jsonl
+demo/spent-nonces.json

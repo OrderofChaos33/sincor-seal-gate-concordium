@@ -1,0 +1,25 @@
+{
+  "name": "chain",
+  "version": "1.0.0",
+  "description": "SINCOR Concordium TESTNET chain module: identity, accounts, CCD transfers with memo.",
+  "main": "index.js",
+  "scripts": {
+    "setup": "tsx src/setup.ts",
+    "smoke": "tsx src/smoke.ts",
+    "test": "tsx --test test/helpers.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@concordium/web-sdk": "^12.1.0",
+    "bip39": "^3.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "type": "module",
+  "private": true
+}
